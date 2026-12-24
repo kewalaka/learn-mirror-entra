@@ -14,4 +14,6 @@ CI validates full SHA pins and version comments. Minimum ages: 7 days for offici
 
 ## Attribution
 
-Based on [Merill Fernando’s Entra mirror](https://github.com/merill/entra-docs-mirror) and an adapted copy of [learn-mirror](https://github.com/merill/learn-mirror) ([MIT](vendor/LICENSE)). The crawler code license does not apply to documentation. Content © Microsoft, published on [Microsoft Learn](https://learn.microsoft.com/en-us/entra/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Markdown has been adapted for GitHub links and incremental tracking. Source references are preserved in page metadata and tracking state.
+Documentation © Microsoft and contributors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We adapted the published text for GitHub and compare revisions. See [sources, modifications and licence notices](ATTRIBUTION.md), including Microsoft’s MIT licence for code.
+
+Based on [Merill Fernando’s Entra mirror](https://github.com/merill/entra-docs-mirror) and his [Learn Mirror crawler](https://github.com/merill/learn-mirror) ([MIT](vendor/LICENSE)).
